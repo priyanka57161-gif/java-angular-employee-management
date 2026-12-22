@@ -1,21 +1,24 @@
 # Java Angular Employee Management System
 
+"Java Angular Full Stack CI" (https://github.com/priyanka57161-gif/java-angular-employee-management/actions/workflows/ci.yml/badge.svg)
+
+A full-stack Employee Management System built using Java, Spring Boot, Angular, and PostgreSQL. This application provides REST APIs and a responsive web interface to manage employee records.
+
 ## Project Overview
 
-The Java Angular Employee Management System is a full-stack web application designed to manage employee information efficiently. It uses Spring Boot to develop RESTful backend services, Angular to build the user interface, and PostgreSQL for database management.
+The project demonstrates full-stack application development by integrating a Spring Boot backend with an Angular frontend. It supports employee record management through CRUD operations and REST API communication.
 
-The application supports employee record management through Create, Read, Update, and Delete (CRUD) operations.
-
-## Technologies Used
+## Technology Stack
 
 ### Backend
 
 - Java 17
 - Spring Boot 3.4.1
 - Spring Data JPA
+- Spring Web
 - Spring Validation
-- REST APIs
 - Gradle
+- PostgreSQL
 
 ### Frontend
 
@@ -23,54 +26,63 @@ The application supports employee record management through Create, Read, Update
 - TypeScript
 - HTML5
 - CSS3
-- Angular Forms
 - Angular HttpClient
-
-Database
-
-- PostgreSQL
+- FormsModule
 
 Development Tools
 
 - Git
 - GitHub
 - GitHub Actions
-- JUnit 5
+- IntelliJ IDEA / Visual Studio Code
 
 ## Key Features
 
 - Add new employee records.
-- View all employee details.
-- Update existing employee information.
+- View all employees.
+- Search employees by name.
+- Update employee details.
 - Delete employee records.
-- Search employees by first name or last name.
-- Validate employee input fields.
-- Integrate Angular frontend with Spring Boot REST APIs.
-- Manage employee data using PostgreSQL.
+- RESTful API integration.
+- Form validation.
+- Responsive user interface.
+- Environment-based database configuration.
+- Automated backend and frontend build using GitHub Actions.
 
-## Project Architecture
+## Application Architecture
 
-The application follows a three-layer architecture:
+The application follows a layered architecture:
 
-1. Frontend Layer: Angular provides the employee management interface.
-2. Backend Layer: Spring Boot handles business logic and REST API requests.
-3. Database Layer: PostgreSQL stores employee information using Spring Data JPA.
+1. Angular Frontend: Provides the user interface and communicates with backend APIs.
+2. REST Controller: Handles incoming HTTP requests.
+3. Service Layer: Contains employee management business logic.
+4. Repository Layer: Uses Spring Data JPA for database operations.
+5. PostgreSQL Database: Stores employee information.
+
+## REST API Endpoints
+
+Method| Endpoint| Description
+GET| "/api/employees"| Retrieve all employees
+GET| "/api/employees/{id}"| Retrieve employee by ID
+POST| "/api/employees"| Add a new employee
+PUT| "/api/employees/{id}"| Update employee details
+DELETE| "/api/employees/{id}"| Delete an employee
+GET| "/api/employees/search?keyword={keyword}"| Search employees
 
 ## Project Structure
 
 java-angular-employee-management/
 │
 ├── backend/
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/com/employee/management/
-│   │       │   ├── controller/
-│   │       │   ├── entity/
-│   │       │   ├── repository/
-│   │       │   ├── service/
-│   │       │   └── EmployeeManagementApplication.java
-│   │       └── resources/
-│   │           └── application.properties
+│   ├── src/main/java/com/employee/management/
+│   │   ├── controller/
+│   │   ├── entity/
+│   │   ├── repository/
+│   │   ├── service/
+│   │   └── EmployeeManagementApplication.java
+│   │
+│   ├── src/main/resources/
+│   │   └── application.properties
 │   └── build.gradle
 │
 ├── frontend/
@@ -84,91 +96,71 @@ java-angular-employee-management/
 │   │   ├── main.ts
 │   │   └── styles.css
 │   ├── angular.json
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── tsconfig.app.json
+│   └── package.json
 │
-├── .gitignore
-└── README.md
-
-## REST API Endpoints
-
-HTTP Method| Endpoint| Description
-GET| "/api/employees"| Retrieve all employees
-GET| "/api/employees/{id}"| Retrieve employee by ID
-POST| "/api/employees"| Add a new employee
-PUT| "/api/employees/{id}"| Update employee details
-DELETE| "/api/employees/{id}"| Delete an employee
-GET| "/api/employees/search?keyword={keyword}"| Search employees
-
-Employee Data Fields
-
-- Employee ID
-- First Name
-- Last Name
-- Email
-- Department
-- Salary
+└── .github/
+    └── workflows/
+        └── ci.yml
 
 ## Database Configuration
 
-The application uses PostgreSQL as its relational database.
+The backend uses PostgreSQL with Spring Data JPA.
 
-Create a database named:
+Database connection settings are configured through environment variables:
 
-CREATE DATABASE employee_db;
+- "DB_URL"
+- "DB_USERNAME"
+- "DB_PASSWORD"
 
-Configure the following environment variables:
+Default local database configuration is provided in "application.properties".
 
-DB_URL=jdbc:postgresql://localhost:5432/employee_db
-DB_USERNAME=postgres
-DB_PASSWORD=your_password
+## Running the Application
 
-## How to Run the Backend
-
-Prerequisites: Java 17, Gradle and PostgreSQL.
+Backend
 
 cd backend
 gradle bootRun
 
-Backend API URL:
+Backend API:
 
-http://localhost:8080
+http://localhost:8080/api/employees
 
-How to Run the Frontend
-
-Prerequisites: Node.js and npm.
+Frontend
 
 cd frontend
 npm install
 npm start
 
-Frontend URL:
+Frontend:
 
 http://localhost:4200
 
-## Testing and Continuous Integration
+Ensure PostgreSQL is running and the database connection settings are configured before starting the backend.
 
-GitHub Actions CI is planned to automate backend and frontend build validation.
+Continuous Integration
 
-Backend testing uses the Spring Boot test framework with JUnit 5.
+## GitHub Actions is configured to:
+
+- Set up Java 17.
+- Build the Spring Boot backend using Gradle.
+- Set up Node.js.
+- Install Angular dependencies.
+- Build the Angular frontend.
+
+Latest CI Status: Backend and frontend build workflow completed successfully.
 
 ## Learning Outcomes
 
-- Developed RESTful APIs using Java and Spring Boot.
-- Implemented CRUD operations using Spring Data JPA.
-- Worked with relational database configuration.
-- Developed Angular standalone components.
-- Integrated frontend services with backend REST APIs.
-- Applied layered architecture and code organization.
-- Documented API endpoints and application setup.
+- Full-stack application development.
+- Java and Spring Boot fundamentals.
+- REST API development and integration.
+- Angular component-based development.
+- Database integration using Spring Data JPA.
+- CRUD operations and form validation.
+- Git version control and GitHub Actions CI.
 
 ## Author
 
 Priyanka Erla
 
 GitHub: https://github.com/priyanka57161-gif
-
-Project Repository
-
-https://github.com/priyanka57161-gif/java-angular-employee-management
