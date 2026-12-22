@@ -1,0 +1,168 @@
+<div class="page-container">
+  <header class="header">
+    <div>
+      <h1>Employee Management System</h1>
+      <p>Manage your organization's employee records</p>
+    </div>
+    <span class="status">Employee Portal</span>
+  </header>
+
+  <main>
+    <section class="form-card">
+      <h2>{{ isEditing ? 'Update Employee' : 'Add New Employee' }}</h2>
+
+      <form #employeeForm="ngForm" (ngSubmit)="saveEmployee()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name</label>
+            <input
+              type="text"
+              name="firstName"
+              [(ngModel)]="employee.firstName"
+              placeholder="Enter first name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Last Name</label>
+            <input
+              type="text"
+              name="lastName"
+              [(ngModel)]="employee.lastName"
+              placeholder="Enter last name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              name="email"
+              [(ngModel)]="employee.email"
+              placeholder="Enter email address"
+              required
+              email>
+          </div>
+
+          <div class="form-group">
+            <label>Department</label>
+            <input
+              type="text"
+              name="department"
+              [(ngModel)]="employee.department"
+              placeholder="Enter department"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Salary</label>
+            <input
+              type="number"
+              name="salary"
+              [(ngModel)]="employee.salary"
+              placeholder="Enter salary"
+              min="0"
+              required>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="employeeForm.invalid">
+            {{ isEditing ? 'Update Employee' : 'Add Employee' }}
+          </button>
+
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="resetForm()">
+            Clear
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <div class="message success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="message error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <section class="list-card">
+      <div class="list-header">
+        <div>
+          <h2>Employee Directory</h2>
+          <p>{{ employees.length }} employee record(s)</p>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            placeholder="Search employees..."
+            (keyup.enter)="searchEmployees()">
+          <button type="button" (click)="searchEmployees()">Search</button>
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="searchTerm=''; loadEmployees()">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <p *ngIf="loading" class="empty-message">Loading employees...</p>
+
+      <div class="table-wrapper" *ngIf="!loading">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Employee Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Salary</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let emp of employees">
+              <td>{{ emp.id }}</td>
+              <td>{{ emp.firstName }} {{ emp.lastName }}</td>
+              <td>{{ emp.email }}</td>
+              <td>{{ emp.department }}</td>
+              <td>{{ emp.salary | currency:'INR':'symbol':'1.0-2' }}</td>
+              <td class="actions">
+                <button
+                  type="button"
+                  class="edit-button"
+                  (click)="editEmployee(emp)">
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="delete-button"
+                  (click)="deleteEmployee(emp.id)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="employees.length === 0">
+              <td colspan="6" class="empty-message">
+                No employee records found.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Employee Management System | Angular & Spring Boot
+  </footer>
+</div>
