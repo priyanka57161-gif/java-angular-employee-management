@@ -9,7 +9,7 @@ on:
 
 jobs:
   backend-build:
-    name: Spring Boot Backend Build
+    name: Spring Boot Backend and Database Test
     runs-on: ubuntu-latest
 
     steps:
@@ -29,6 +29,39 @@ jobs:
 
       - name: Build backend
         run: gradle -p backend clean build
+
+      - name: Start backend and test Neon database
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+          DB_USERNAME: ${{ secrets.DB_USERNAME }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$DB_USERNAME" ] || [ -z "$DB_PASSWORD" ]; then
+            echo "Database secrets are missing"
+            exit 1
+          fi
+
+          gradle -p backend bootRun > backend.log 2>&1 &
+          APP_PID=$!
+
+          for i in {1..60}; do
+            if curl --silent --fail http://localhost:8080/api/employees; then
+              echo "Backend and database connection successful"
+              kill $APP_PID || true
+              exit 0
+            fi
+
+            if ! kill -0 $APP_PID 2>/dev/null; then
+              cat backend.log
+              exit 1
+            fi
+
+            sleep 5
+          done
+
+          cat backend.log
+          kill $APP_PID || true
+          exit 1
 
   frontend-build:
     name: Angular Frontend Build
@@ -50,3 +83,4 @@ jobs:
       - name: Build Angular frontend
         working-directory: frontend
         run: npm run build
+        
